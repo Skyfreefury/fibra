@@ -1,19 +1,23 @@
 # Fibra: guía de diseño
 
-Catálogo industrial: el dibujo del ejercicio es el único objeto rico de la pantalla.
-Referencia: teenage engineering en styles.refero.design. Se cambia el peso de letra 100 por 400, porque la app se lee de pie y con poca luz.
+Panel de instrumentos oscuro. Cada sesión tiene su color y las cifras importantes se ven como un marcador de puntos.
+Referencias: Bloom Widgets y Assistant Pill (horizonx.so), Apple Watch Ultra y Bevel (styles.refero.design).
 
 | Uso | Valor |
 | --- | --- |
-| Fondo | `#F6F8F7` |
-| Tarjeta de dibujo | `#FFFFFF` |
-| Texto | `#0F0E12` |
-| Texto secundario | `#5C605E` |
-| Línea | `#D9DCDB` |
-| Banda oscura | `#0F0E12` |
-| Acento (acción y estado activo) | `#C93A05` |
+| Fondo | `#0A0A0C` |
+| Tarjeta | `#17171B` |
+| Tarjeta elevada | `#24242A` |
+| Texto | `#F5F5F7` |
+| Texto secundario | `#A6A6AF` |
+| Línea | `#2E2E35` |
+| Papel del dibujo | `#ECEDE8` |
+| Acento (elegido, progreso) | `#DDF45B` |
+| Aviso | `#FF9A7A` |
 
-- Títulos y cifras en Barlow Condensed 600. Texto en Barlow 400 y 500, mínimo 14.
-- Esquinas rectas, sin sombras ni degradados. Las secciones se separan con líneas de 1 px.
-- Un solo acento por pantalla. Zonas táctiles de 48 px o más.
-- La animación alterna los dos dibujos. Con "reducir movimiento" se ven los dos juntos y quietos.
+- Resplandor: torso azul, pierna verde, empuje rojo, tracción violeta, cuerpo completo verde, azul y naranja. Solo en la tarjeta principal, la semana, el descanso y las propuestas del chat.
+- El botón principal es blanco con forma de píldora. El acento marca lo elegido y lo hecho.
+- Barlow 600 para títulos, con espaciado de -0,02 em. Barlow 400 y 500 para texto, mínimo 14.
+- Puntos de 5 × 7 para cifras: descanso, minutos y series. Nunca para texto.
+- Radio 28 en tarjetas, 20 en opciones y dibujos. Sin sombras.
+- Zonas táctiles de 48 px o más. Con "reducir movimiento" no hay animaciones.

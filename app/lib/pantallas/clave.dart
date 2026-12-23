@@ -68,14 +68,15 @@ class _Estado extends State<AjusteIA> {
 
   @override
   Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(_activa ? 'IA activada' : 'IA sin activar', style: fuerte),
       const SizedBox(height: 4),
       Text(
         _activa
-            ? 'Gemini elegirá los ejercicios. Recibe tu objetivo, nivel, tramo de edad y minutos.'
-            : 'La rutina saldrá de las reglas de los estudios. Con una clave gratuita, Gemini la personaliza.',
+            ? 'Gemini elige los ejercicios y contesta en el chat. Recibe tu objetivo, nivel, tramo de edad, minutos, rutina y lo que escribas. No recibe tu peso ni tus molestias.'
+            : 'La rutina y el chat salen de las reglas de los estudios. Con una clave gratuita, Gemini los personaliza.',
         style: nota,
       ),
       TextButton(

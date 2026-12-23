@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,14 +7,19 @@ import 'package:material_ui/material_ui.dart';
 import '../almacen.dart';
 import '../dibujo.dart';
 import '../modelos.dart';
+import '../piezas.dart';
 import '../tema.dart';
+import 'chat.dart';
+import 'editar.dart';
+import 'sesion.dart';
 
 class PantallaEjercicio extends StatefulWidget {
   const PantallaEjercicio({super.key, required this.almacen, required this.sesion, required this.inicio});
 
   final Almacen almacen;
-  final Sesion sesion;
-  final int inicio;
+
+  /// Posición de la sesión y del primer ejercicio que se abre.
+  final int sesion, inicio;
 
   @override
   State<PantallaEjercicio> createState() => _Estado();
@@ -21,29 +27,43 @@ class PantallaEjercicio extends StatefulWidget {
 
 class _Estado extends State<PantallaEjercicio> {
   late int _n = widget.inicio;
+  late String _preparado;
   late double _peso;
   late int _reps;
   DateTime? _finDescanso;
   Timer? _reloj;
 
-  Pautado get _p => widget.sesion.ejercicios[_n];
+  // La rutina puede cambiar desde el menú o el chat con esta pantalla abierta.
+  int get _indice => min(widget.sesion, widget.almacen.rutina!.sesiones.length - 1);
+  Sesion get _sesion => widget.almacen.rutina!.sesiones[_indice];
+  Pautado get _p => _sesion.ejercicios[_n];
   String get _id => _p.ejercicio.id;
 
   @override
   void initState() {
     super.initState();
     _preparar();
+    widget.almacen.addListener(_revisar);
   }
 
   @override
   void dispose() {
+    widget.almacen.removeListener(_revisar);
     _reloj?.cancel();
     super.dispose();
   }
 
+  void _revisar() {
+    _n = min(_n, _sesion.ejercicios.length - 1);
+    if (_id != _preparado) _preparar();
+  }
+
   void _preparar() {
+    _preparado = _id;
     final hoy = widget.almacen.deHoy(_id);
-    _peso = hoy.isNotEmpty ? hoy.last.peso : pesoSugerido(_p, widget.almacen.anterior(_id)) ?? 0;
+    _peso = hoy.isNotEmpty
+        ? hoy.last.peso
+        : pesoSugerido(_p, widget.almacen.anterior(_id)) ?? pesoInicial(_p, widget.almacen.perfil) ?? 0;
     _reps = hoy.isNotEmpty ? hoy.last.reps : _p.repsMin;
   }
 
@@ -79,8 +99,6 @@ class _Estado extends State<PantallaEjercicio> {
       builder: (context) {
         void guardar() => Navigator.pop(context, double.tryParse(escrito.replaceAll(',', '.')));
         return AlertDialog(
-          backgroundColor: fondo,
-          shape: const RoundedRectangleBorder(),
           title: Text('Peso (kg)', style: subtitulo),
           content: TextField(
             autofocus: true,
@@ -105,7 +123,7 @@ class _Estado extends State<PantallaEjercicio> {
   }
 
   void _siguiente() {
-    if (_n == widget.sesion.ejercicios.length - 1) return Navigator.pop(context);
+    if (_n == _sesion.ejercicios.length - 1) return Navigator.pop(context);
     setState(() {
       _n++;
       _preparar();
@@ -119,45 +137,55 @@ class _Estado extends State<PantallaEjercicio> {
       final p = _p, e = p.ejercicio;
       final hoy = widget.almacen.deHoy(_id), antes = widget.almacen.anterior(_id);
       final completo = hoy.length >= p.series;
-      final ultimo = _n == widget.sesion.ejercicios.length - 1;
+      final ultimo = _n == _sesion.ejercicios.length - 1;
+      final conMarca = antes.isEmpty && pesoInicial(p, widget.almacen.perfil) != null;
       return Scaffold(
-        appBar: AppBar(title: Text('${_n + 1} de ${widget.sesion.ejercicios.length}')),
+        appBar: AppBar(
+          title: Text('${_n + 1} de ${_sesion.ejercicios.length}'),
+          actions: [
+            IconButton(
+              tooltip: 'Preguntar al entrenador',
+              icon: const Orbe(lado: 28),
+              onPressed: () => abrirChat(context, widget.almacen),
+            ),
+            MenuEjercicio(almacen: widget.almacen, sesion: _indice, pautado: p),
+            const SizedBox(width: 8),
+          ],
+        ),
         body: ListView(
           key: ValueKey(_id),
+          padding: const EdgeInsets.fromLTRB(margen, 4, margen, 32),
           children: [
-            SizedBox(height: 260, child: Dibujo(e, key: ValueKey(_id))),
-            const Divider(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(margen, 20, margen, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(header: true, child: Text(e.nombre, style: titulo)),
-                  const SizedBox(height: 6),
-                  Text(p.motivo, style: texto.copyWith(color: suave)),
-                ],
-              ),
+            SizedBox(height: 200, child: Dibujo(e, key: ValueKey(_id))),
+            const SizedBox(height: 20),
+            Semantics(header: true, child: Text(e.nombre, style: titulo.copyWith(fontSize: 30))),
+            const SizedBox(height: 6),
+            Text(p.motivo, style: texto.copyWith(color: suave)),
+            const SizedBox(height: 20),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Dato('${p.series}', 'series'),
+                _Dato('${p.repsMin} a ${p.repsMax}', p.ejercicio.porTiempo ? 'segundos' : 'reps'),
+                _Dato('${p.rir}', 'en reserva'),
+                _Dato('${p.descanso} s', 'descanso'),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: margen, vertical: 20),
-              child: Row(
-                children: [
-                  _Dato('${p.series}', 'series'),
-                  _Dato('${p.repsMin} a ${p.repsMax}', p.ejercicio.porTiempo ? 'segundos' : 'reps'),
-                  _Dato('${p.rir}', 'en reserva'),
-                  _Dato('${p.descanso} s', 'descanso'),
-                ],
-              ),
-            ),
-            const Divider(),
-            Padding(
-              padding: const EdgeInsets.all(margen),
-              child: Column(
+            const SizedBox(height: 20),
+            Tarjeta(
+              radio: 28,
+              relleno: const EdgeInsets.all(18),
+              hijo: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(completo ? 'Series hechas' : 'Serie ${hoy.length + 1} de ${p.series}', style: subtitulo),
+                  const SizedBox(height: 10),
+                  Series(hechas: hoy.length, total: p.series),
+                  const SizedBox(height: 10),
                   if (antes.isNotEmpty)
                     Text('Último día: ${antes.map((s) => _serie(p, s)).join(', ')}', style: nota)
+                  else if (conMarca)
+                    Text('Peso calculado con tu marca. Bájalo si no te quedan ${p.rir} en reserva.', style: nota)
                   else if (e.conCarga)
                     Text('Primer día: elige un peso con el que te queden ${p.rir} en reserva.', style: nota),
                   for (final (i, s) in hoy.indexed)
@@ -181,7 +209,7 @@ class _Estado extends State<PantallaEjercicio> {
                       child: const Text('Borrar la última'),
                     ),
                   if (!completo) ...[
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
                     if (e.conCarga)
                       _Contador(
                         nombre: 'Peso (kg)',
@@ -200,37 +228,41 @@ class _Estado extends State<PantallaEjercicio> {
                 ],
               ),
             ),
-            const Divider(),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(margen, 20, margen, 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Cómo se hace', style: subtitulo),
-                  for (final (i, paso) in e.pasos.indexed)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(width: 28, child: Text('${i + 1}', style: cifra.copyWith(fontSize: 22))),
-                          Expanded(child: Text(paso, style: texto)),
-                        ],
-                      ),
+            const SizedBox(height: 28),
+            Semantics(header: true, child: Text('Cómo se hace', style: subtitulo)),
+            for (final (i, paso) in e.pasos.indexed)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: 28,
+                      child: Text('${i + 1}', style: fuerte.copyWith(color: acento)),
                     ),
-                ],
+                    Expanded(child: Text(paso, style: texto)),
+                  ],
+                ),
               ),
-            ),
           ],
         ),
         bottomNavigationBar: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (_finDescanso != null) _Descanso(restante: _restante, total: p.descanso, saltar: _pararReloj),
+            if (_finDescanso != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(margen, 8, margen, 0),
+                child: _Descanso(
+                  restante: _restante,
+                  total: p.descanso,
+                  color: colorSesion(_sesion.nombre),
+                  saltar: _pararReloj,
+                ),
+              ),
             SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.all(margen),
+                padding: const EdgeInsets.fromLTRB(margen, 12, margen, 16),
                 child: SizedBox(
                   width: double.infinity,
                   child: FilledButton(
@@ -261,8 +293,8 @@ class _Dato extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(valor, style: cifra.copyWith(fontSize: 26)),
-        Text(nombre, style: nota.copyWith(fontSize: 14)),
+        Text(valor, style: cifra.copyWith(fontSize: 21)),
+        Text(nombre, style: nota),
       ],
     ),
   );
@@ -310,42 +342,41 @@ class _Contador extends StatelessWidget {
 }
 
 class _Descanso extends StatelessWidget {
-  const _Descanso({required this.restante, required this.total, required this.saltar});
+  const _Descanso({required this.restante, required this.total, required this.color, required this.saltar});
   final int restante, total;
+  final Color color;
   final VoidCallback saltar;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: tinta,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) => Resplandor(
+    color: color,
+    relleno: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+    hijo: Row(
       children: [
-        LinearProgressIndicator(
-          value: (restante / total).clamp(0, 1),
-          minHeight: 3,
-          color: Colors.white,
-          backgroundColor: suave,
+        Dial(
+          avance: restante / total,
+          lado: 72,
+          rayas: 28,
+          hijo: const Icon(Icons.timer_outlined, color: tinta, size: 22),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(margen, 8, 8, 8),
-          child: Row(
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Descanso', style: texto.copyWith(color: linea)),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
+              Text('Descanso', style: nota.copyWith(color: tinta)),
+              const SizedBox(height: 6),
+              FittedBox(
+                child: Puntos(
                   '${restante ~/ 60}:${(restante % 60).toString().padLeft(2, '0')}',
-                  style: cifra.copyWith(color: Colors.white),
+                  alto: 34,
+                  lectura: '$restante segundos',
                 ),
-              ),
-              TextButton(
-                style: TextButton.styleFrom(foregroundColor: Colors.white),
-                onPressed: saltar,
-                child: const Text('Saltar'),
               ),
             ],
           ),
         ),
+        TextButton(onPressed: saltar, child: const Text('Saltar')),
       ],
     ),
   );

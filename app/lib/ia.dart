@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
+import 'ajustes.dart';
+import 'entrenador.dart';
 import 'modelos.dart';
 import 'motor.dart';
 
@@ -52,7 +54,7 @@ class ErrorIA implements Exception {
 }
 
 /// Llama a Gemini desde el móvil y devuelve el JSON que propone.
-Generador gemini(String clave, {http.Client? cliente}) => (instrucciones, peticion) async {
+Generador gemini(String clave, {http.Client? cliente, Json esquema = _esquema}) => (instrucciones, peticion) async {
   final enviar = cliente?.post ?? http.post;
   final http.Response r;
   try {
@@ -75,7 +77,7 @@ Generador gemini(String clave, {http.Client? cliente}) => (instrucciones, petici
         ],
         'generationConfig': {
           'responseFormat': {
-            'text': {'mimeType': 'APPLICATION_JSON', 'schema': _esquema},
+            'text': {'mimeType': 'APPLICATION_JSON', 'schema': esquema},
           },
         },
       }),
@@ -95,7 +97,7 @@ Generador gemini(String clave, {http.Client? cliente}) => (instrucciones, petici
   return partes.where((p) => p['thought'] != true).map((p) => p['text'] ?? '').join();
 };
 
-const _esquema = {
+const Json _esquema = {
   'type': 'object',
   'properties': {
     'resumen': {'type': 'string'},
@@ -134,6 +136,8 @@ Reglas:
 - Entre 2 y 5 series por ejercicio y como mucho 10 ejercicios por sesión. No superes "minutos_por_sesion".
 - No bajes las series semanales de ningún músculo grande por debajo de "minimo_series".
 - Los ejercicios con varios músculos van primero.
+- Da más trabajo a los músculos de "prioridad" y usa los "favoritos" cuando encajen.
+- "variedad": variado pide más ejercicios con menos series, centrado pide menos ejercicios con más series.
 - "motivo": una frase de menos de 160 caracteres, dirigida a la persona con tú, sobre por qué le conviene.
 - "resumen": dos frases sencillas sobre el plan, de menos de 400 caracteres en total.
 - No menciones estudios, autores, años ni consejos médicos.''';
@@ -154,6 +158,9 @@ String _peticion(Motor motor, Json perfil, List<Json> base) => jsonEncode({
     'nivel': const {1: 'principiante', 2: 'intermedio', 3: 'avanzado'}[perfil['nivel']],
     'tramo_edad': (perfil['edad'] as int) >= 65 ? '65 o más' : 'menos de 65',
     'minutos_por_sesion': perfil['minutos'],
+    'prioridad': perfil['prioridad'] ?? const <String>[],
+    'variedad': perfil['variedad'] ?? 'equilibrado',
+    'favoritos': perfil['favoritos'] ?? const <String>[],
   },
   'minimo_series': _minimos(perfil, base),
   'base': [
@@ -251,4 +258,141 @@ Future<Json> rutinaConIA(Motor motor, Json perfil, Generador generar) async {
     ...r,
     'avisos': ['$fallo Esta rutina sale de las reglas de los estudios.', ...r['avisos'] as List<String>],
   };
+}
+
+const _esquemaChat = <String, dynamic>{
+  'type': 'object',
+  'properties': {
+    'respuesta': {'type': 'string'},
+    'cambios': {
+      'type': 'array',
+      'items': {
+        'type': 'object',
+        'properties': {
+          'tipo': {
+            'type': 'string',
+            'enum': ['anadir', 'quitar', 'cambiar', 'series', 'minutos', 'dias', 'excluir'],
+          },
+          'id': {'type': 'string'},
+          'por': {'type': 'string'},
+          'musculo': {'type': 'string'},
+          'sesion': {'type': 'integer'},
+          'valor': {'type': 'integer'},
+        },
+        'required': ['tipo'],
+      },
+    },
+  },
+  'required': ['respuesta', 'cambios'],
+};
+
+const _instruccionesChat = '''
+Eres el entrenador de la app Fibra. Hablas con la persona en español de España, de tú, claro y breve.
+Recibes su perfil, su rutina, las series semanales por músculo, los ejercicios permitidos y la conversación.
+- "respuesta": como mucho 90 palabras, sin formato. Explica con los datos de su rutina.
+- Cada serie cuenta 1 para el músculo principal y 0,5 para los secundarios. Usa "series_semanales" y "referencia_series".
+- "cambios": solo si la persona pide un cambio o acepta uno. Si solo pregunta, déjalo vacío y ofrece el cambio en el texto.
+- Tipos: anadir (id o musculo), quitar (id), cambiar (id y por), series (id y valor que se suma o resta),
+  minutos (valor), dias (valor), excluir (id que no quiere ver más).
+- "sesion" es la posición de la sesión desde 0. Omítela para que valga en todas.
+- Usa solo id de "permitidos" o de la rutina. Una sesión no repite ejercicio y tiene 10 como máximo.
+- La persona confirma los cambios en la app: no digas que ya están hechos.
+- No cites autores, años ni enlaces: la app enseña las fuentes. Sobre lesiones, enfermedades, fármacos o suplementos,
+  di que consulte a un profesional.
+- Si no trata de entrenar, dilo en una frase.''';
+
+final _fuente = RegExp(r'et al|\b(19|20)\d\d\b|https?:|doi', caseSensitive: false);
+
+/// Contesta con Gemini. Los cambios se prueban aquí y, si fallan dos veces, responden las reglas.
+Future<Respuesta> chatConIA(
+  Motor motor,
+  Json perfil,
+  Json rutina,
+  List<Json> chat,
+  String texto,
+  Generador generar,
+) async {
+  final aviso = salud(texto);
+  if (aviso != null) return aviso;
+  final sesiones = sesionesDe(rutina);
+  final peticion = jsonEncode({
+    'perfil': {
+      for (final c in const ['objetivo', 'nivel', 'dias', 'minutos', 'prioridad', 'variedad']) c: perfil[c],
+    },
+    'referencia_series': objetivoSeries(perfil),
+    'series_semanales': rutina['series_semanales'],
+    'rutina': [
+      for (final (i, s) in sesiones.indexed)
+        {
+          'sesion': i,
+          'nombre': s['nombre'],
+          'minutos': s['minutos_estimados'],
+          'ejercicios': [
+            for (final e in ejerciciosDe(s))
+              {
+                'id': e['ejercicio']['id'],
+                'nombre': e['ejercicio']['nombre'],
+                'series': e['series'],
+                'reps': '${e['reps_min']} a ${e['reps_max']}',
+                'descanso_s': e['descanso_s'],
+              },
+          ],
+        },
+    ],
+    'permitidos': [
+      for (final e in motor.candidatos(perfil))
+        {
+          for (final campo in const ['id', 'nombre', 'musculo', 'secundarios']) campo: e[campo],
+        },
+    ],
+    'decisiones': [
+      for (final d in (rutina['decisiones'] as List).cast<Json>()) '${d['titulo']}: ${d['valor']}. ${d['explicacion']}',
+    ],
+    'conversacion': [
+      for (final m in chat.length > 8 ? chat.sublist(chat.length - 8) : chat)
+        {'de': m['yo'] == true ? 'persona' : 'entrenador', 'texto': m['texto']},
+    ],
+    'mensaje': texto,
+  });
+  var extra = '', fallo = 'La IA no ha dado una respuesta válida.';
+  for (var intento = 0; intento < 2; intento++) {
+    try {
+      final j = jsonDecode(await generar(_instruccionesChat, peticion + extra)) as Json;
+      final dicho = (j['respuesta'] as String).trim(), cambios = (j['cambios'] as List).cast<Json>();
+      if (dicho.isEmpty || _fuente.hasMatch(dicho)) throw const ErrorAjuste('La respuesta está vacía o cita fuentes.');
+      if (cambios.isNotEmpty) ajustar(motor, perfil, rutina, cambios);
+      return Respuesta(dicho, cambios: cambios);
+    } on ErrorIA catch (e) {
+      fallo = e.mensaje;
+      break;
+    } on ErrorAjuste catch (e) {
+      extra = '\nTu respuesta anterior falló: ${e.mensaje} Corrígela.';
+    } on FormatException {
+      extra = '\nTu respuesta anterior no era JSON válido.';
+    } on TypeError {
+      extra = '\nEn tu respuesta anterior faltaba un campo o tenía otro tipo.';
+    } on StateError {
+      extra = '\nTu respuesta anterior usaba un id que no existe.';
+    }
+  }
+  final r = responder(motor, perfil, rutina, texto);
+  return Respuesta(
+    '$fallo Contestan las reglas de la app.\n\n${r.texto}',
+    cambios: r.cambios,
+    sugerencias: r.sugerencias,
+    estudios: r.estudios,
+  );
+}
+
+typedef Conversar = Future<Respuesta> Function(Motor motor, Json perfil, Json rutina, List<Json> chat, String texto);
+
+/// Con clave contesta Gemini. Sin ella, o en la versión pública, contestan las reglas.
+Future<Respuesta> conversar(Motor motor, Json perfil, Json rutina, List<Json> chat, String texto) async {
+  if (hayIA) {
+    final clave = await Clave.leer();
+    if (clave != null) {
+      return chatConIA(motor, perfil, rutina, chat, texto, gemini(clave, esquema: _esquemaChat));
+    }
+  }
+  return responder(motor, perfil, rutina, texto);
 }

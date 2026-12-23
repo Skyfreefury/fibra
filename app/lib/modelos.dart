@@ -127,3 +127,31 @@ const musculos = {
   'gemelo': 'Gemelo',
   'core': 'Abdomen',
 };
+
+const nombresMaterial = {
+  'barra': 'Barra y discos',
+  'mancuernas': 'Mancuernas',
+  'banco': 'Banco',
+  'poleas': 'Poleas',
+  'maquinas': 'Máquinas',
+  'barra_dominadas': 'Barra de dominadas',
+  'bandas': 'Bandas elásticas',
+};
+
+/// Levantamientos de los que se puede apuntar una marca, por id de ejercicio.
+const levantamientos = {
+  '0042': 'Press de banca',
+  '0122': 'Sentadilla',
+  '0099': 'Peso muerto',
+  '0004': 'Press militar sentado',
+};
+
+/// Peso para el primer día a partir de una marca, con la fórmula de Epley.
+/// Solo vale para el mismo ejercicio y se redondea hacia abajo a 2,5 kg.
+double? pesoInicial(Pautado p, Json? perfil) {
+  final marca = (perfil?['marcas'] as Map?)?[p.ejercicio.id] as Map?;
+  if (marca == null) return null;
+  final reps = marca['reps'] as int;
+  final maximo = (marca['peso'] as num) * (reps == 1 ? 1 : 1 + reps / 30);
+  return (maximo / (1 + (p.repsMin + p.rir) / 30) / 2.5).floor() * 2.5;
+}

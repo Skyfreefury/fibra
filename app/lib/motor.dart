@@ -6,7 +6,9 @@ import 'modelos.dart';
 
 /// Motor de reglas en el móvil: convierte un perfil en una rutina sin conexión.
 ///
-/// Es la misma lógica que backend/app/motor.py. test/motor_test.dart compara los dos.
+/// Con las siete respuestas básicas da lo mismo que backend/app/motor.py, y
+/// test/motor_test.dart compara los dos. Las respuestas extra (prioridad, variedad, gustos,
+/// peso y recuperación) solo existen aquí y son opcionales.
 /// Trabaja con el JSON de la rutina porque es lo que guarda [Rutina].
 class Motor {
   Motor(this.ejercicios, this.estudios);
@@ -14,7 +16,11 @@ class Motor {
   final List<Json> ejercicios;
   final Map<String, Json> estudios;
 
-  static Future<Motor> abrir() async {
+  static Motor? _abierto;
+
+  static Future<Motor> abrir() async => _abierto ??= await _leer();
+
+  static Future<Motor> _leer() async {
     Future<List<Json>> leer(String nombre) async =>
         (jsonDecode(await rootBundle.loadString('assets/datos/$nombre.json')) as List).cast<Json>();
     return Motor(await leer('ejercicios'), {for (final e in await leer('estudios')) e['id'] as String: e});
@@ -23,9 +29,11 @@ class Motor {
   /// Ejercicios que la persona puede hacer con su material, nivel y molestias.
   List<Json> candidatos(Json perfil, [String? patron]) {
     final material = _lista(perfil['material']), molestias = _lista(perfil['molestias']);
+    final excluidos = _extra(perfil, 'excluidos');
     return [
       for (final e in ejercicios)
-        if ((patron == null || e['patron'] == patron) &&
+        if (!excluidos.contains(e['id']) &&
+            (patron == null || e['patron'] == patron) &&
             _lista(e['material']).every(material.contains) &&
             (e['nivel'] as int) <= (perfil['nivel'] as int) &&
             !_lista(e['evitar']).any(molestias.contains))
@@ -33,13 +41,38 @@ class Motor {
     ];
   }
 
+  Json ejercicio(String id) => ejercicios.firstWhere((e) => e['id'] == id);
+
+  /// El que mejor encaja con los gustos y menos se repite en la semana.
+  Json elegir(Json perfil, List<Json> opciones, Map<String, int> usos) => _primero(opciones, (a, b) {
+    final (gustoA, usosA) = _preferencia(perfil, a, false, usos);
+    final (gustoB, usosB) = _preferencia(perfil, b, false, usos);
+    return usosA != usosB ? usosA - usosB : gustoA - gustoB;
+  });
+
+  /// Motivo por el que un ejercicio no está permitido con este perfil.
+  String porQueNo(Json perfil, Json e) {
+    final falta = _lista(e['material']).where((m) => !_lista(perfil['material']).contains(m));
+    if (_extra(perfil, 'excluidos').contains(e['id'])) {
+      return '${e['nombre']} está en tu lista de ejercicios que evitas.';
+    }
+    if (falta.isNotEmpty) {
+      return '${e['nombre']} necesita ${falta.map((m) => nombresMaterial[m]!.toLowerCase()).join(' y ')}.';
+    }
+    if ((e['nivel'] as int) > (perfil['nivel'] as int)) return '${e['nombre']} pide más nivel del que has marcado.';
+    return '${e['nombre']} suele cargar una zona que te molesta.';
+  }
+
   List<Json> base(Json perfil) {
     final usos = <String, int>{};
     final sesiones = [
-      for (final (nombre, patrones) in _plantillas[perfil['dias']]!) _montar(perfil, nombre, patrones.split(' '), usos),
+      for (final (nombre, patrones) in _plantillas[perfil['dias']]!)
+        _montar(perfil, nombre, _ordenar(perfil, patrones.split(' ')), usos),
     ];
     _recortarExceso(sesiones);
-    _completarVolumen(perfil, sesiones);
+    _completarVolumen(perfil, sesiones, musculosGrandes, objetivoSeries(perfil));
+    final prioridad = _extra(perfil, 'prioridad');
+    if (prioridad.isNotEmpty) _completarVolumen(perfil, sesiones, prioridad, metaPrioridad(perfil));
     return sesiones;
   }
 
@@ -125,6 +158,44 @@ const _plantillas = {
   ],
 };
 
+/// Patrones que trabajan cada músculo de forma directa.
+const _patronesDe = {
+  'pecho': ['pecho_ais', 'empuje_h'],
+  'espalda': ['traccion_h', 'traccion_v'],
+  'hombro': ['lateral', 'posterior', 'empuje_v'],
+  'cuadriceps': ['cuadriceps_ais', 'rodilla'],
+  'gluteo': ['cadera'],
+  'isquios': ['femoral', 'cadera'],
+  'biceps': ['biceps'],
+  'triceps': ['triceps'],
+  'gemelo': ['gemelo'],
+  'core': ['core'],
+};
+const _compuestos = {'rodilla', 'cadera', 'empuje_h', 'empuje_v', 'traccion_h', 'traccion_v'};
+
+/// Adelanta los músculos prioritarios tras los ejercicios grandes, para que no los corte el tiempo,
+/// y con variedad añade otra vuelta de ejercicios pequeños al final.
+List<String> _ordenar(Json perfil, List<String> patrones) {
+  final delante = [
+    for (final m in _extra(perfil, 'prioridad'))
+      if (patrones.any(_patronesDe[m]!.contains)) _patronesDe[m]!.first,
+  ];
+  final corte = patrones.indexWhere((p) => !_compuestos.contains(p));
+  final pequenos = {...patrones.where((p) => !_compuestos.contains(p))};
+  return [
+    ...patrones.take(corte),
+    ...delante,
+    ...patrones.skip(corte),
+    if (perfil['variedad'] == 'variado') ...pequenos,
+  ];
+}
+
+int metaPrioridad(Json perfil) => objetivoSeries(perfil) + 4;
+
+/// Dormir menos de 6 horas o moverse mucho fuera del gimnasio deja más margen antes del fallo.
+bool pocaRecuperacion(Json perfil) => perfil['sueno'] == 'menos6' || perfil['actividad'] == 'alta';
+
+List<String> _extra(Json perfil, String campo) => perfil[campo] == null ? const [] : _lista(perfil[campo]);
 List<String> _lista(dynamic v) => (v as List).cast<String>();
 List<Json> ejerciciosDe(Json sesion) => (sesion['ejercicios'] as List).cast<Json>();
 
@@ -161,8 +232,13 @@ Map<String, double> volumen(List<Json> sesiones) {
   return {for (final (_, m) in orden) m: cuenta[m]!};
 }
 
-/// Repeticiones, reserva y descanso. [principal] marca los dos primeros compuestos de la sesión.
 (int, int, int, int) _pauta(Json perfil, Json e, bool principal) {
+  final (repsMin, repsMax, rir, descanso) = _pautaBase(perfil, e, principal);
+  return (repsMin, repsMax, pocaRecuperacion(perfil) && rir < 3 ? rir + 1 : rir, descanso);
+}
+
+/// Repeticiones, reserva y descanso. [principal] marca los dos primeros compuestos de la sesión.
+(int, int, int, int) _pautaBase(Json perfil, Json e, bool principal) {
   final nivel = perfil['nivel'] as int;
   final prudente = nivel == 1 || (perfil['edad'] as int) >= 65;
   final compuesto = e['compuesto'] as bool;
@@ -179,16 +255,22 @@ Map<String, double> volumen(List<Json> sesiones) {
   return compuesto ? (8, 12, rir, 90) : (10, 15, rir, 60);
 }
 
+int _series(Json perfil, Json e) => switch (perfil['variedad']) {
+  'variado' when !(e['compuesto'] as bool) => 2,
+  'centrado' => 4,
+  _ => perfil['objetivo'] == 'salud' ? 2 : 3,
+};
+
 Json pautar(Json perfil, Json e, bool principal, {int? series, String? motivo}) {
   final (repsMin, repsMax, rir, descanso) = _pauta(perfil, e, principal);
   return {
     'ejercicio': e,
-    'series': series ?? (perfil['objetivo'] == 'salud' ? 2 : 3),
+    'series': series ?? _series(perfil, e),
     'motivo':
         motivo ??
         (principal && e['compuesto'] as bool
             ? 'Ejercicio principal del día: va al inicio, cuando estás más fresco.'
-            : 'Suma trabajo para ${_nombre(e['musculo'] as String)}.'),
+            : motivoDe(e)),
     'reps_min': repsMin,
     'reps_max': repsMax,
     'rir': rir,
@@ -196,11 +278,14 @@ Json pautar(Json perfil, Json e, bool principal, {int? series, String? motivo}) 
   };
 }
 
+String motivoDe(Json e) => 'Suma trabajo para ${_nombre(e['musculo'] as String)}.';
+
 String _nombre(String musculo) => musculos[musculo]!.toLowerCase();
 
 /// Menor es mejor; a igualdad manda el orden del catálogo.
 (int, int) _preferencia(Json perfil, Json e, bool principal, Map<String, int> usos) {
   final veces = usos[e['id']] ?? 0;
+  if (_extra(perfil, 'favoritos').contains(e['id'])) return (-1, veces);
   final barra = _lista(e['material']).contains('barra'), carga = e['con_carga'] as bool;
   // Fuerza: se repiten los levantamientos con barra para practicarlos cada semana.
   if (perfil['objetivo'] == 'fuerza' && principal && e['compuesto'] as bool) return (barra && carga ? 0 : 1, veces);
@@ -231,15 +316,15 @@ void _recortarExceso(List<Json> sesiones) {
   }
 }
 
-/// Añade series al músculo grande con menos trabajo mientras quepan en el tiempo.
-void _completarVolumen(Json perfil, List<Json> sesiones) {
-  final meta = objetivoSeries(perfil), tope = perfil['nivel'] == 3 ? 5 : 4;
+/// Añade series al músculo de la lista con menos trabajo mientras quepan en el tiempo.
+void _completarVolumen(Json perfil, List<Json> sesiones, List<String> cuales, int meta) {
+  final tope = perfil['nivel'] == 3 ? 5 : 4;
   while (true) {
     final cuenta = volumen(sesiones);
     final opciones = [
       for (final s in sesiones)
         for (final e in ejerciciosDe(s))
-          if (musculosGrandes.contains(e['ejercicio']['musculo']) &&
+          if (cuales.contains(e['ejercicio']['musculo']) &&
               cuenta[e['ejercicio']['musculo']]! < meta &&
               (e['series'] as int) < tope &&
               (s['minutos_estimados'] as int) + (40 + (e['descanso_s'] as int)) / 60 <= (perfil['minutos'] as int))
@@ -282,9 +367,26 @@ List<Json> decisiones(Json perfil, List<Json> sesiones) {
       'Volumen semanal',
       '${_rango(grandes.isEmpty ? [0] : grandes)} series por músculo grande',
       'Más series semanales suelen dar más músculo. La referencia para crecer es llegar a 10. '
-          'Los músculos que ayudan en un ejercicio cuentan media serie, que es un criterio de la app.',
-      ['acsm2026', 'schoenfeld2017'],
+          'Los músculos que ayudan en un ejercicio cuentan media serie.',
+      ['acsm2026', 'schoenfeld2017', 'pelland2026'],
     ),
+    if (_extra(perfil, 'prioridad') case final prioridad when prioridad.isNotEmpty)
+      decision(
+        'Tus prioridades',
+        [for (final m in prioridad) '${musculos[m]}: ${numero(cuenta[m] ?? 0)} series'].join(', '),
+        'Van justo después de los ejercicios grandes y reciben más series si caben en tu tiempo. '
+            'Más series semanales suelen dar más músculo, con mejoras cada vez menores.',
+        ['pelland2026', 'schoenfeld2017'],
+      ),
+    if (perfil['variedad'] case final String variedad)
+      decision(
+        'Variedad',
+        const {'variado': 'Más ejercicios distintos', 'centrado': 'Pocos ejercicios, más series'}[variedad] ??
+            'Equilibrada',
+        'Variar con un plan parece ayudar a que crezcan más zonas del músculo. '
+            'Repetir ejercicios que hacen lo mismo aporta poco.',
+        ['kassiano2022'],
+      ),
     decision(
       'Días de entreno',
       '${perfil['dias']} por semana',
@@ -327,6 +429,22 @@ List<Json> decisiones(Json perfil, List<Json> sesiones) {
           'pero no hace falta llegar a él.',
       ['robinson2024', 'refalo2023'],
     ),
+    if (pocaRecuperacion(perfil))
+      decision(
+        'Recuperación',
+        'Una repetición más de margen',
+        'Duermes poco o te mueves mucho fuera del gimnasio, así que las series acaban más lejos del fallo. '
+            'Es un criterio prudente de la app, sin un estudio detrás.',
+        [],
+      ),
+    if (perfil['peso'] case final num peso when objetivo != 'salud')
+      decision(
+        'Proteína',
+        'Unos ${(peso * 1.6 / 5).round() * 5} g al día',
+        'Son 1,6 g por kilo de peso. Tomar más no dio más músculo en los estudios. '
+            'Si tienes sobrepeso alto, esta cuenta sale demasiado alta: consulta a un dietista.',
+        ['morton2018'],
+      ),
     if (objetivo == 'perder_grasa' || objetivo == 'salud')
       decision(
         'Cardio',
@@ -371,8 +489,16 @@ List<String> _avisos(Json perfil, List<Json> sesiones) {
       'No llegan a $meta series semanales: $bajos. Añade días o minutos para subirlas.',
     if (perfil['objetivo'] == 'fuerza' && !sesiones.expand(ejerciciosDe).any((e) => _esCargaAlta(perfil, e)))
       'Para ganar fuerza máxima hace falta peso alto. Con tu material la rutina mejora tu base general.',
+    if (cortas(perfil, sesiones) case final c when c.isNotEmpty)
+      'Tus prioridades se quedan cortas de series: $c. Añade días o minutos, o pide más series en el chat.',
     if (_lista(perfil['molestias']).isNotEmpty)
       'Se han quitado ejercicios que suelen cargar tus zonas con molestias. '
           'Es un filtro general: si hay dolor, consulta a un fisioterapeuta.',
   ];
+}
+
+/// Prioridades que no llegan a la meta normal de series.
+String cortas(Json perfil, List<Json> sesiones) {
+  final cuenta = volumen(sesiones);
+  return _extra(perfil, 'prioridad').where((m) => (cuenta[m] ?? 0) < objetivoSeries(perfil)).map(_nombre).join(', ');
 }

@@ -25,7 +25,7 @@ class Fibra extends StatelessWidget {
       theme: tema(),
       // En pantallas anchas la app conserva el ancho de un móvil.
       builder: (_, hijo) => ColoredBox(
-        color: linea,
+        color: Colors.black,
         child: Center(
           child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 520), child: hijo),
         ),

@@ -249,8 +249,8 @@ def decisiones(perfil: Perfil, sesiones: list[Sesion]) -> list[Decision]:
             titulo="Volumen semanal",
             valor=f"{_rango(grandes)} series por músculo grande",
             explicacion="Más series semanales suelen dar más músculo. La referencia para crecer es llegar a 10. "
-            "Los músculos que ayudan en un ejercicio cuentan media serie, que es un criterio de la app.",
-            estudios=["acsm2026", "schoenfeld2017"],
+            "Los músculos que ayudan en un ejercicio cuentan media serie.",
+            estudios=["acsm2026", "schoenfeld2017", "pelland2026"],
         ),
         Decision(
             titulo="Días de entreno",
