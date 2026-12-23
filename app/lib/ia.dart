@@ -13,8 +13,9 @@ typedef Generador = Future<String> Function(String instrucciones, String peticio
 
 const _modelo = 'gemini-3.8-flash';
 
-/// La demo web va sin IA: la capa gratuita de Gemini no se puede ofrecer al público del EEE.
-const hayIA = !kIsWeb;
+/// Solo para uso propio: la capa gratuita de Gemini no se puede ofrecer al público del EEE.
+/// Se activa al compilar con --dart-define=FIBRA_IA=true.
+const hayIA = !kIsWeb && bool.fromEnvironment('FIBRA_IA');
 
 /// Clave personal de Gemini, cifrada por el sistema del móvil.
 class Clave {
@@ -37,8 +38,12 @@ class Clave {
 
 Future<Json> crearRutina(Json perfil) async {
   final motor = await Motor.abrir();
-  final clave = await Clave.leer();
-  return clave == null ? motor.rutinaPorReglas(perfil) : rutinaConIA(motor, perfil, gemini(clave));
+  // Con hayIA constante, el compilador deja fuera el código de Gemini en la versión pública.
+  if (hayIA) {
+    final clave = await Clave.leer();
+    if (clave != null) return rutinaConIA(motor, perfil, gemini(clave));
+  }
+  return motor.rutinaPorReglas(perfil);
 }
 
 class ErrorIA implements Exception {

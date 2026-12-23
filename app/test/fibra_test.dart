@@ -79,7 +79,17 @@ void main() {
     expect(find.text('IA activada'), findsOneWidget);
     await pulsar(t, 'Quitar la clave');
     expect(await Clave.leer(), isNull);
-  });
+  }, skip: !hayIA);
+
+  testWidgets('la versión pública no ofrece la IA', (t) async {
+    await preparar(t);
+    await hastaLaEdad(t);
+    await pulsar(t, 'No, nada de eso');
+    await pulsar(t, 'Seguir');
+    await pulsar(t, 'Seguir');
+    expect(find.text('Crear mi rutina'), findsOneWidget);
+    expect(find.text('Activar la IA'), findsNothing);
+  }, skip: hayIA);
 
   testWidgets('una alerta médica no deja seguir', (t) async {
     await preparar(t);
