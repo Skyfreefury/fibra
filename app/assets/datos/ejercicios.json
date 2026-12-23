@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "0042",
+  "nombre": "Press de banca con barra",
+  "patron": "empuje_h",
+  "musculo": "pecho",
+  "secundarios": [
+   "triceps",
+   "hombro"
+  ],
+  "material": [
+   "barra",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Túmbate con los pies firmes y los omóplatos juntos.",
+   "Baja la barra con control hasta la mitad del pecho.",
+   "Empuja hasta estirar los brazos sin despegar la espalda."
+  ]
+ },
+ {
+  "id": "0080",
+  "nombre": "Press inclinado con mancuernas",
+  "patron": "empuje_h",
+  "musculo": "pecho",
+  "secundarios": [
+   "triceps",
+   "hombro"
+  ],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Inclina el banco y coloca las mancuernas a los lados del pecho.",
+   "Empuja hacia arriba hasta casi estirar los brazos.",
+   "Baja despacio hasta notar el pecho estirado."
+  ]
+ },
+ {
+  "id": "0066",
+  "nombre": "Press de pecho en máquina",
+  "patron": "empuje_h",
+  "musculo": "pecho",
+  "secundarios": [
+   "triceps",
+   "hombro"
+  ],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Ajusta el asiento para que los agarres queden a la altura del pecho.",
+   "Empuja hacia delante sin bloquear los codos.",
+   "Vuelve despacio sin dejar caer el peso."
+  ]
+ },
+ {
+  "id": "0043",
+  "nombre": "Press inclinado con barra",
+  "patron": "empuje_h",
+  "musculo": "pecho",
+  "secundarios": [
+   "triceps",
+   "hombro"
+  ],
+  "material": [
+   "barra",
+   "banco"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Túmbate en el banco inclinado y separa las manos algo más que los hombros.",
+   "Baja la barra a la parte alta del pecho.",
+   "Empuja hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0077",
+  "nombre": "Flexiones",
+  "patron": "empuje_h",
+  "musculo": "pecho",
+  "secundarios": [
+   "triceps",
+   "hombro",
+   "core"
+  ],
+  "material": [],
+  "nivel": 1,
+  "evitar": [
+   "codo_muneca"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Pon las manos algo más abiertas que los hombros.",
+   "Baja con el cuerpo en línea recta de cabeza a talones.",
+   "Empuja el suelo hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0075",
+  "nombre": "Flexiones con pies elevados",
+  "patron": "empuje_h",
+  "musculo": "pecho",
+  "secundarios": [
+   "triceps",
+   "hombro",
+   "core"
+  ],
+  "material": [
+   "banco"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "codo_muneca",
+   "hombro"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Apoya los pies en un banco y las manos en el suelo.",
+   "Baja con el abdomen apretado y la cadera alineada.",
+   "Empuja hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0056",
+  "nombre": "Aperturas con mancuernas",
+  "patron": "pecho_ais",
+  "musculo": "pecho",
+  "secundarios": [
+   "hombro"
+  ],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Sube las mancuernas sobre el pecho con los codos algo doblados.",
+   "Abre los brazos hasta notar el pecho estirado.",
+   "Cierra como si abrazaras un árbol."
+  ]
+ },
+ {
+  "id": "0048",
+  "nombre": "Cruce en poleas",
+  "patron": "pecho_ais",
+  "musculo": "pecho",
+  "secundarios": [
+   "hombro"
+  ],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coge un agarre en cada mano y da un paso al frente.",
+   "Junta las manos delante del cuerpo con los codos algo doblados.",
+   "Abre despacio sin que los hombros se vayan hacia atrás."
+  ]
+ },
+ {
+  "id": "0004",
+  "nombre": "Press militar sentado con barra",
+  "patron": "empuje_v",
+  "musculo": "hombro",
+  "secundarios": [
+   "triceps"
+  ],
+  "material": [
+   "barra",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "hombro",
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate con la espalda recta y la barra a la altura de la barbilla.",
+   "Empuja por encima de la cabeza.",
+   "Baja con control hasta la posición inicial."
+  ]
+ },
+ {
+  "id": "0038",
+  "nombre": "Press de hombro a una mano",
+  "patron": "empuje_v",
+  "musculo": "hombro",
+  "secundarios": [
+   "triceps",
+   "core"
+  ],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Lleva la mancuerna a la altura del hombro.",
+   "Empuja hacia arriba sin inclinar el cuerpo.",
+   "Baja despacio y cambia de brazo al acabar la serie."
+  ]
+ },
+ {
+  "id": "0018",
+  "nombre": "Elevaciones laterales",
+  "patron": "lateral",
+  "musculo": "hombro",
+  "secundarios": [],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "De pie, deja las mancuernas a los lados.",
+   "Sube los brazos hasta la altura de los hombros.",
+   "Baja despacio sin balancearte."
+  ]
+ },
+ {
+  "id": "0017",
+  "nombre": "Pájaro en polea",
+  "patron": "posterior",
+  "musculo": "hombro",
+  "secundarios": [
+   "espalda"
+  ],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Inclina el tronco con la espalda recta y coge el agarre de la polea baja.",
+   "Abre el brazo hacia el lado hasta la altura del hombro.",
+   "Vuelve despacio y cambia de lado."
+  ]
+ },
+ {
+  "id": "0023",
+  "nombre": "Pájaro tumbado con mancuernas",
+  "patron": "posterior",
+  "musculo": "hombro",
+  "secundarios": [
+   "espalda"
+  ],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Túmbate boca abajo en el banco con una mancuerna en cada mano.",
+   "Abre los brazos hasta la altura de los hombros.",
+   "Baja con control."
+  ]
+ },
+ {
+  "id": "0020",
+  "nombre": "Apertura posterior con banda",
+  "patron": "posterior",
+  "musculo": "hombro",
+  "secundarios": [
+   "espalda"
+  ],
+  "material": [
+   "bandas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Fija la banda delante de ti y cógela con el brazo estirado.",
+   "Lleva el brazo hacia atrás sin girar el tronco.",
+   "Vuelve frenando la banda."
+  ]
+ },
+ {
+  "id": "0025",
+  "nombre": "Remo sentado en polea",
+  "patron": "traccion_h",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate con la espalda recta y las rodillas algo dobladas.",
+   "Lleva el agarre al abdomen juntando los omóplatos.",
+   "Estira los brazos sin encorvarte."
+  ]
+ },
+ {
+  "id": "0024",
+  "nombre": "Remo con mancuerna a una mano",
+  "patron": "traccion_h",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps",
+   "hombro"
+  ],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya una mano y una rodilla en el banco.",
+   "Sube la mancuerna llevando el codo hacia atrás.",
+   "Baja hasta estirar el brazo."
+  ]
+ },
+ {
+  "id": "0026",
+  "nombre": "Remo con barra, agarre supino",
+  "patron": "traccion_h",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Inclina el tronco con la espalda recta y las palmas hacia delante.",
+   "Lleva la barra al abdomen.",
+   "Baja sin perder la postura."
+  ]
+ },
+ {
+  "id": "0029",
+  "nombre": "Remo en T",
+  "patron": "traccion_h",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coloca los pies a los lados e inclina el tronco con la espalda recta.",
+   "Tira del agarre hacia el pecho.",
+   "Baja con control."
+  ]
+ },
+ {
+  "id": "0086",
+  "nombre": "Remo invertido en barra",
+  "patron": "traccion_h",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps",
+   "core"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Coloca la barra en un soporte firme y cuélgate debajo con los talones en el suelo.",
+   "Sube el pecho hacia la barra con el cuerpo recto.",
+   "Baja despacio."
+  ]
+ },
+ {
+  "id": "0093",
+  "nombre": "Jalón al pecho, agarre supino",
+  "patron": "traccion_v",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate y coge la barra con las palmas hacia ti.",
+   "Baja la barra hasta la parte alta del pecho.",
+   "Sube despacio hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0096",
+  "nombre": "Jalón al pecho con agarre en V",
+  "patron": "traccion_v",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate y coge el agarre con las palmas enfrentadas.",
+   "Tira hacia el pecho bajando los hombros.",
+   "Vuelve arriba con control."
+  ]
+ },
+ {
+  "id": "0087",
+  "nombre": "Dominadas",
+  "patron": "traccion_v",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "barra_dominadas"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Cuélgate con las manos algo más abiertas que los hombros.",
+   "Sube hasta pasar la barbilla de la barra.",
+   "Baja hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0090",
+  "nombre": "Dominadas con agarre estrecho",
+  "patron": "traccion_v",
+  "musculo": "espalda",
+  "secundarios": [
+   "biceps"
+  ],
+  "material": [
+   "barra_dominadas"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Cuélgate con las manos juntas.",
+   "Sube llevando los codos hacia abajo.",
+   "Baja sin balancearte."
+  ]
+ },
+ {
+  "id": "0122",
+  "nombre": "Sentadilla con barra",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo",
+   "core"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "rodilla",
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya la barra en la parte alta de la espalda.",
+   "Baja doblando cadera y rodillas con la espalda recta.",
+   "Empuja el suelo hasta ponerte de pie."
+  ]
+ },
+ {
+  "id": "0127",
+  "nombre": "Prensa de piernas",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coloca los pies a la anchura de los hombros.",
+   "Baja la plataforma sin despegar la cadera del respaldo.",
+   "Empuja sin bloquear las rodillas."
+  ]
+ },
+ {
+  "id": "0130",
+  "nombre": "Sentadilla con mancuernas",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Sujeta una mancuerna en cada mano a los lados.",
+   "Baja como si te sentaras en una silla.",
+   "Sube empujando con todo el pie."
+  ]
+ },
+ {
+  "id": "0155",
+  "nombre": "Sentadilla con banda",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "bandas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Pisa la banda y sujeta los extremos a la altura de los hombros.",
+   "Baja con el pecho alto.",
+   "Sube venciendo la banda."
+  ]
+ },
+ {
+  "id": "0115",
+  "nombre": "Zancada con mancuernas",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Da un paso largo al frente.",
+   "Baja hasta que la rodilla de atrás casi toque el suelo.",
+   "Empuja con el pie de delante para volver."
+  ]
+ },
+ {
+  "id": "0138",
+  "nombre": "Sentadilla frontal con barra",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo",
+   "core"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 3,
+  "evitar": [
+   "rodilla",
+   "codo_muneca"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya la barra en la parte delantera de los hombros.",
+   "Baja con los codos altos y el tronco recto.",
+   "Sube sin dejar caer los codos."
+  ]
+ },
+ {
+  "id": "0123",
+  "nombre": "Sentadilla hack en máquina",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya la espalda y los hombros en la máquina.",
+   "Baja con control doblando las rodillas.",
+   "Empuja hasta casi estirar las piernas."
+  ]
+ },
+ {
+  "id": "0147",
+  "nombre": "Sentadilla búlgara con barra",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "barra",
+   "banco"
+  ],
+  "nivel": 3,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya un pie atrás en el banco y la barra en la espalda.",
+   "Baja doblando la pierna de delante.",
+   "Sube y cambia de pierna al acabar la serie."
+  ]
+ },
+ {
+  "id": "0137",
+  "nombre": "Subida al banco con mancuernas",
+  "patron": "rodilla",
+  "musculo": "cuadriceps",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Pon un pie entero sobre el banco.",
+   "Sube empujando con esa pierna.",
+   "Baja despacio y cambia de pierna."
+  ]
+ },
+ {
+  "id": "0142",
+  "nombre": "Extensión de piernas",
+  "patron": "cuadriceps_ais",
+  "musculo": "cuadriceps",
+  "secundarios": [],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "rodilla"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Ajusta el rodillo por encima de los tobillos.",
+   "Estira las piernas hasta arriba.",
+   "Baja despacio."
+  ]
+ },
+ {
+  "id": "0118",
+  "nombre": "Peso muerto rumano",
+  "patron": "cadera",
+  "musculo": "isquios",
+  "secundarios": [
+   "gluteo",
+   "espalda"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Sujeta la barra pegada a los muslos.",
+   "Lleva la cadera hacia atrás con la espalda recta y las rodillas algo dobladas.",
+   "Sube apretando los glúteos."
+  ]
+ },
+ {
+  "id": "0099",
+  "nombre": "Peso muerto con barra",
+  "patron": "cadera",
+  "musculo": "gluteo",
+  "secundarios": [
+   "isquios",
+   "espalda",
+   "cuadriceps"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coloca la barra sobre la mitad del pie y agárrala con la espalda recta.",
+   "Empuja el suelo y sube la barra pegada al cuerpo.",
+   "Bájala por el mismo camino."
+  ]
+ },
+ {
+  "id": "0107",
+  "nombre": "Peso muerto con mancuernas",
+  "patron": "cadera",
+  "musculo": "isquios",
+  "secundarios": [
+   "gluteo",
+   "espalda"
+  ],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Sujeta las mancuernas delante de los muslos.",
+   "Baja llevando la cadera hacia atrás con la espalda recta.",
+   "Sube apretando los glúteos."
+  ]
+ },
+ {
+  "id": "0103",
+  "nombre": "Extensión lumbar en banco",
+  "patron": "cadera",
+  "musculo": "gluteo",
+  "secundarios": [
+   "isquios",
+   "espalda"
+  ],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya la cadera en el borde y fija los talones.",
+   "Baja el tronco con la espalda recta.",
+   "Sube hasta quedar en línea con las piernas."
+  ]
+ },
+ {
+  "id": "0112",
+  "nombre": "Patada de glúteo en polea",
+  "patron": "cadera",
+  "musculo": "gluteo",
+  "secundarios": [
+   "isquios"
+  ],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Engancha la polea baja al tobillo y apóyate delante.",
+   "Lleva la pierna hacia atrás sin arquear la espalda.",
+   "Vuelve despacio y cambia de pierna."
+  ]
+ },
+ {
+  "id": "0109",
+  "nombre": "Puente de glúteos",
+  "patron": "cadera",
+  "musculo": "gluteo",
+  "secundarios": [
+   "isquios",
+   "core"
+  ],
+  "material": [],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": true,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Túmbate boca arriba con las rodillas dobladas.",
+   "Sube la cadera hasta alinear hombros y rodillas.",
+   "Aprieta un segundo y baja."
+  ]
+ },
+ {
+  "id": "0111",
+  "nombre": "Flexión de pierna de pie",
+  "patron": "femoral",
+  "musculo": "isquios",
+  "secundarios": [
+   "gluteo"
+  ],
+  "material": [],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Apóyate en una pared con las manos.",
+   "Lleva el talón hacia el glúteo.",
+   "Baja despacio y cambia de pierna."
+  ]
+ },
+ {
+  "id": "0119",
+  "nombre": "Curl femoral sentado",
+  "patron": "femoral",
+  "musculo": "isquios",
+  "secundarios": [],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Ajusta el rodillo por detrás de los tobillos.",
+   "Dobla las rodillas llevando los talones hacia abajo.",
+   "Vuelve frenando el peso."
+  ]
+ },
+ {
+  "id": "0211",
+  "nombre": "Curl de bíceps con barra",
+  "patron": "biceps",
+  "musculo": "biceps",
+  "secundarios": [],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "codo_muneca"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "De pie, coge la barra con las palmas hacia delante.",
+   "Sube doblando los codos sin moverlos del costado.",
+   "Baja despacio."
+  ]
+ },
+ {
+  "id": "0224",
+  "nombre": "Curl de bíceps con mancuernas",
+  "patron": "biceps",
+  "musculo": "biceps",
+  "secundarios": [],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "De pie, deja las mancuernas a los lados.",
+   "Sube girando las palmas hacia ti.",
+   "Baja con control."
+  ]
+ },
+ {
+  "id": "0227",
+  "nombre": "Curl martillo",
+  "patron": "biceps",
+  "musculo": "biceps",
+  "secundarios": [],
+  "material": [
+   "mancuernas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Sujeta las mancuernas con las palmas enfrentadas.",
+   "Sube sin mover los codos.",
+   "Baja despacio."
+  ]
+ },
+ {
+  "id": "0212",
+  "nombre": "Curl de bíceps en polea",
+  "patron": "biceps",
+  "musculo": "biceps",
+  "secundarios": [],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coge la barra de la polea baja con las palmas hacia arriba.",
+   "Sube hasta el pecho sin mover los codos.",
+   "Baja frenando el cable."
+  ]
+ },
+ {
+  "id": "0214",
+  "nombre": "Curl inclinado alterno",
+  "patron": "biceps",
+  "musculo": "biceps",
+  "secundarios": [],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate en el banco inclinado con los brazos colgando.",
+   "Sube una mancuerna cada vez.",
+   "Baja hasta estirar el brazo."
+  ]
+ },
+ {
+  "id": "0261",
+  "nombre": "Curl con banda alterno",
+  "patron": "biceps",
+  "musculo": "biceps",
+  "secundarios": [],
+  "material": [
+   "bandas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Pisa la banda y coge un extremo con cada mano.",
+   "Sube un brazo mientras baja el otro.",
+   "Mantén los codos pegados al cuerpo."
+  ]
+ },
+ {
+  "id": "0205",
+  "nombre": "Extensión de tríceps en polea",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coge la barra con los codos pegados al cuerpo.",
+   "Empuja hacia abajo hasta estirar los brazos.",
+   "Sube hasta la altura del pecho."
+  ]
+ },
+ {
+  "id": "0206",
+  "nombre": "Extensión de tríceps con cuerda",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coge la cuerda con las palmas enfrentadas.",
+   "Baja separando un poco las manos al final.",
+   "Sube con control."
+  ]
+ },
+ {
+  "id": "0194",
+  "nombre": "Extensión por encima de la cabeza",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "hombro",
+   "codo_muneca"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Sujeta una mancuerna con las dos manos sobre la cabeza.",
+   "Bájala por detrás doblando los codos.",
+   "Estira los brazos hacia arriba."
+  ]
+ },
+ {
+  "id": "0181",
+  "nombre": "Extensión de tríceps tumbado",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "codo_muneca"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Túmbate con las mancuernas sobre el pecho.",
+   "Dobla los codos sin mover los hombros.",
+   "Estira los brazos."
+  ]
+ },
+ {
+  "id": "0183",
+  "nombre": "Press francés con barra",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [],
+  "material": [
+   "barra",
+   "banco"
+  ],
+  "nivel": 2,
+  "evitar": [
+   "codo_muneca"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Túmbate con la barra sobre el pecho.",
+   "Baja la barra hacia la frente doblando los codos.",
+   "Estira los brazos sin abrir los codos."
+  ]
+ },
+ {
+  "id": "0188",
+  "nombre": "Flexiones con manos juntas",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [
+   "pecho",
+   "hombro"
+  ],
+  "material": [],
+  "nivel": 1,
+  "evitar": [
+   "codo_muneca"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Coloca las manos juntas bajo el pecho.",
+   "Baja con los codos cerca del cuerpo.",
+   "Empuja hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0162",
+  "nombre": "Fondos en banco",
+  "patron": "triceps",
+  "musculo": "triceps",
+  "secundarios": [
+   "pecho",
+   "hombro"
+  ],
+  "material": [
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "hombro",
+   "codo_muneca"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Apoya las manos en el banco y estira las piernas.",
+   "Baja doblando los codos hacia atrás.",
+   "Empuja hasta estirar los brazos."
+  ]
+ },
+ {
+  "id": "0282",
+  "nombre": "Elevación de talones en máquina",
+  "patron": "gemelo",
+  "musculo": "gemelo",
+  "secundarios": [],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya la punta de los pies en el escalón.",
+   "Sube los talones todo lo que puedas.",
+   "Baja hasta notar el gemelo estirado."
+  ]
+ },
+ {
+  "id": "0279",
+  "nombre": "Elevación de talones sentado",
+  "patron": "gemelo",
+  "musculo": "gemelo",
+  "secundarios": [],
+  "material": [
+   "maquinas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Coloca las rodillas bajo el soporte.",
+   "Sube los talones y aguanta un segundo.",
+   "Baja despacio."
+  ]
+ },
+ {
+  "id": "0281",
+  "nombre": "Elevación de talones con barra",
+  "patron": "gemelo",
+  "musculo": "gemelo",
+  "secundarios": [],
+  "material": [
+   "barra"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Apoya la barra en la espalda y las puntas en un disco.",
+   "Sube los talones sin doblar las rodillas.",
+   "Baja con control."
+  ]
+ },
+ {
+  "id": "0276",
+  "nombre": "Elevación de talón con mancuerna",
+  "patron": "gemelo",
+  "musculo": "gemelo",
+  "secundarios": [],
+  "material": [
+   "mancuernas",
+   "banco"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate con la mancuerna sobre el muslo y la punta en un escalón.",
+   "Sube el talón.",
+   "Baja despacio y cambia de pierna."
+  ]
+ },
+ {
+  "id": "0274",
+  "nombre": "Elevación de talones con banda",
+  "patron": "gemelo",
+  "musculo": "gemelo",
+  "secundarios": [],
+  "material": [
+   "bandas"
+  ],
+  "nivel": 1,
+  "evitar": [],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Pisa la banda y sujétala a la altura de los hombros.",
+   "Sube los talones.",
+   "Baja frenando la banda."
+  ]
+ },
+ {
+  "id": "0113",
+  "nombre": "Plancha lateral",
+  "patron": "core",
+  "musculo": "core",
+  "secundarios": [],
+  "material": [],
+  "nivel": 1,
+  "evitar": [
+   "hombro"
+  ],
+  "compuesto": false,
+  "por_tiempo": true,
+  "con_carga": false,
+  "pasos": [
+   "Apoya el antebrazo bajo el hombro.",
+   "Sube la cadera hasta alinear el cuerpo.",
+   "Aguanta respirando y cambia de lado."
+  ]
+ },
+ {
+  "id": "0287",
+  "nombre": "Elevación de cadera con rodillas dobladas",
+  "patron": "core",
+  "musculo": "core",
+  "secundarios": [],
+  "material": [],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Túmbate boca arriba con las rodillas dobladas.",
+   "Lleva las rodillas hacia el pecho y despega la cadera.",
+   "Baja despacio."
+  ]
+ },
+ {
+  "id": "0289",
+  "nombre": "Encogimiento cruzado",
+  "patron": "core",
+  "musculo": "core",
+  "secundarios": [],
+  "material": [],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Túmbate con una mano detrás de la cabeza.",
+   "Lleva el codo hacia la rodilla contraria.",
+   "Baja y cambia de lado."
+  ]
+ },
+ {
+  "id": "0284",
+  "nombre": "Bicicleta en el suelo",
+  "patron": "core",
+  "musculo": "core",
+  "secundarios": [],
+  "material": [],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": false,
+  "pasos": [
+   "Túmbate con las manos detrás de la cabeza.",
+   "Acerca cada codo a la rodilla contraria alternando.",
+   "Muévete despacio y sin tirar del cuello."
+  ]
+ },
+ {
+  "id": "0288",
+  "nombre": "Encogimiento en polea sentado",
+  "patron": "core",
+  "musculo": "core",
+  "secundarios": [],
+  "material": [
+   "poleas"
+  ],
+  "nivel": 1,
+  "evitar": [
+   "lumbar"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Siéntate de espaldas a la polea y sujeta el agarre junto a la cabeza.",
+   "Encoge el tronco hacia las rodillas.",
+   "Sube despacio."
+  ]
+ },
+ {
+  "id": "0286",
+  "nombre": "Rueda con barra de rodillas",
+  "patron": "core",
+  "musculo": "core",
+  "secundarios": [
+   "espalda"
+  ],
+  "material": [
+   "barra"
+  ],
+  "nivel": 3,
+  "evitar": [
+   "lumbar",
+   "hombro"
+  ],
+  "compuesto": false,
+  "por_tiempo": false,
+  "con_carga": true,
+  "pasos": [
+   "Arrodíllate con las manos en una barra con discos redondos.",
+   "Rueda hacia delante sin arquear la espalda.",
+   "Vuelve tirando con el abdomen."
+  ]
+ }
+]
